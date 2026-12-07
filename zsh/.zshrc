@@ -1,6 +1,7 @@
 # ZSH Config
 export ZSH=~/.oh-my-zsh # Path to your oh-my-zsh installation.
 ZSH_THEME="agnoster" # Theme
+ZSH_DISABLE_COMPFIX=true
 
 # Plugins
 source ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
