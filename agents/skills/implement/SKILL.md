@@ -10,8 +10,9 @@ Take the supplied request, specification, or plan through a verified implementat
 ## Set up the handoff
 
 - Take the input from the conversation or the referenced artifact. A calling workflow may supply the workspace, review baseline, plan path, test or commit requirements, and model overrides. Honor repository instructions and reuse a workspace already prepared by the caller. Before editing, record the starting state so the review can isolate this request's changes.
-- Use two independent subagents with fresh context and bounded assignments. Default to Sol (`gpt-6.2-sol`) for planning and review and Terra (`gpt-6.1-terra`) for implementation. Accept overrides for either role in the request, such as `planner model: <model>, implementation model: <model>`. The planner override also applies to review.
-- Use each client's supported model selection. If a default model is unavailable, use the client's native subagent default for that role and disclose the substitution. If an explicit override is unavailable, ask before substituting it. The client must support independent delegation and resuming the planner for review. If either capability is unavailable, report the blocker.
+- Use two independent, resumable subagents with fresh context and bounded assignments. Keep their IDs for clarifications, review, and fixes. If the client cannot support this, report the blocker before implementation.
+- Default to Sol (`gpt-6.2-sol`) for planning and review and Terra (`gpt-6.1-terra`) for implementation. Accept overrides for either role in the request, such as `planner model: <model>, implementation model: <model>`. The planner override also applies to review.
+- Use each client's supported model selection. If a default model is unavailable, use the client's native subagent default for that role and disclose the substitution. If an explicit override is unavailable, ask before proceeding with a substitute.
 - If a delegated agent exceeds its assignment, stop and report the incident.
 
 ## 1. Plan with Sol
