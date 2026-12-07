@@ -39,15 +39,13 @@ alias tn="tmux new -s"
 alias ta="tmux attach -t"
 alias tk="tmux kill-session -t"
 
+# Add Docker Desktop completions before Oh My Zsh runs compinit.
+[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
+
 source $ZSH/oh-my-zsh.sh
 
 # Machine-local overrides (not tracked)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
-
-# Docker Desktop
-fpath=(~/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
 
 # SDKMan
 export SDKMAN_DIR="$HOME/.sdkman"
