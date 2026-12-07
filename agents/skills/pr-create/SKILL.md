@@ -25,8 +25,13 @@ Ordinary pending CI, pending review, and nonblocking follow-ups are compatible w
 
 ## Create the PR
 
-1. Draft an imperative title under 72 characters. Wrap code identifiers such as class or type names in backticks.
-2. Draft a body with these sections:
+1. Write the title as a standalone squash commit subject.
+
+   - Use the original goal and the full branch diff to name the capability, behavior change, or fix that ships. Include each part essential to that outcome. Put supporting implementation details in the body.
+   - Follow the repository's title conventions. Otherwise, use a plain-text, imperative subject in sentence case, under 72 characters and without a trailing period.
+   - Read the title as a line in `git log`. A reader should understand what landed without opening the PR or reading its individual commits. For a branch that generates a demo report and serves it through an API, use `Add demo report generation and API endpoint`.
+
+2. Write the PR body using the sections below. Make the Summary stand on its own as a short explanation of what changed and why. GitHub can use the PR description as the squash commit body, depending on repository settings.
 
    ```markdown
    ## Summary
