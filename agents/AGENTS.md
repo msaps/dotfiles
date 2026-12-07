@@ -17,10 +17,10 @@ These rules are ABSOLUTE:
 
 - ALWAYS use environment variables
 
-### NEVER Commit to main
+### Use feature branches by default
 
-- NEVER commit directly onto `main` branches.
-- ALWAYS create a `feature/*` branch for your work.
+- Unless explicitly instructed otherwise, never commit directly onto `main` branches.
+- By default, create a `feature/*` branch for your work.
 
 ### NEVER Edit previous commits unless explicitly instructed
 
