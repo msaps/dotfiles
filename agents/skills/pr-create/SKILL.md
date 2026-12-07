@@ -17,6 +17,12 @@ Use the `gh` CLI for every GitHub interaction (reading, commenting, reviewing, m
 4. Confirm `gh auth status` succeeds.
 5. Before any push, verify no `.env` file or likely credential is included in the branch diff. Never publish credentials.
 
+## PR readiness
+
+Create the PR **ready for review** by default. Use a draft only when the user explicitly requests one or there is a concrete reason the branch is not production-ready, such as unfinished work, a known failing check, required verification that could not be completed, or an unresolved question that could change what ships.
+
+Ordinary pending CI, pending review, and nonblocking follow-ups are compatible with a ready-for-review PR.
+
 ## Create the PR
 
 1. Draft an imperative title under 72 characters. Wrap code identifiers such as class or type names in backticks.
@@ -37,7 +43,7 @@ Use the `gh` CLI for every GitHub interaction (reading, commenting, reviewing, m
    ```
 
 3. Push the current branch, using `git push -u origin HEAD` when it has no upstream.
-4. Create the PR non-interactively with the detected base branch and a temporary body file.
+4. Create the PR non-interactively with the detected base branch and a temporary body file. Pass `--draft` to `gh pr create` only when the draft criteria above apply.
 5. Attempt `gh pr merge --auto --squash` unless the user opted out. Never use `--admin` and never run a non-auto merge. If squash auto-merge is unsupported, try another repository-supported strategy only with `--auto`. If auto-merge cannot be enabled for any reason, continue; it never blocks finalization. Report the exact reason from the command output or tool denial, distinguishing "not permitted or not authorized in this session" (for example an approval check rejecting the merge) from "unsupported by the repository" (auto-merge disabled, or no required checks or branch protection). Never describe a permission denial as "unavailable", and never retry it through another route.
 
 ## Finalization
@@ -83,4 +89,4 @@ Return the PR URL, stop reason, number of `pr-finalize` passes, commits pushed, 
 
 ## Result
 
-Return the PR URL, base branch, title, checks performed, auto-merge status, and finalization status (running in the background, running inline, or skipped). If a command fails, return the actionable error instead of guessing.
+Return the PR URL, base branch, title, checks performed, auto-merge status, and finalization status (running in the background, running inline, or skipped). State whether the PR is ready for review or a draft, and give the reason for any draft. If a command fails, return the actionable error instead of guessing.
