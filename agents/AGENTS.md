@@ -49,6 +49,12 @@ These rules are ABSOLUTE:
 - ALWAYS add a descriptive commit message and description.
 - ALWAYS use imperative present tense in commit messages.
 
+## Sharing Service URLs
+
+- Choose the hostname based on where the service runs and how the user will reach it. Use `localhost` when the user opens the link on the same machine, such as a service running on their local Mac.
+- For a service on a remote or headless machine, use a hostname or address the user can reach, such as the machine's Tailscale name or IP. Use the session context or host information to identify the right address. For example, share `http://valiant:3000` for a service on Valiant and `http://localhost:3000` for the same service on the user's Mac.
+- Preserve the service's scheme, port, and path. Local health checks and commands run on the service host can still use `localhost`.
+
 # Planning
 When using PLAN MODE always follow these rules:
 
