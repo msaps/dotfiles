@@ -1,6 +1,6 @@
 ---
 name: pr-create
-description: Create a GitHub pull request from the current feature branch, with a complete branch-level summary and optional squash auto-merge, then follow up with pr-finalize until the PR is resolved unless told to skip. Use when the user asks to open or create a PR.
+description: Create a GitHub pull request with a complete branch-level summary. Open it ready for review by default and enable auto-merge whenever supported. Follow up with pr-finalize unless told to skip. Use when the user asks to open or create a PR.
 ---
 
 # Create a Pull Request
@@ -19,9 +19,9 @@ Use the `gh` CLI for every GitHub interaction (reading, commenting, reviewing, m
 
 ## PR readiness
 
-Create the PR **ready for review** by default. Use a draft only when the user explicitly requests one or there is a concrete reason the branch is not production-ready, such as unfinished work, a known failing check, required verification that could not be completed, or an unresolved question that could change what ships.
+Create the PR **ready for review** when the change is complete and suitable to ship once GitHub's usual merge requirements pass. Use a draft only when the PR should be held in its current state. Examples include a prototype, unfinished work, a known release blocker, missing verification needed to decide whether the change is safe to ship, or an explicit request for a draft.
 
-Ordinary pending CI, pending review, and nonblocking follow-ups are compatible with a ready-for-review PR.
+Ordinary pending CI, required reviews, and nonblocking follow-ups are compatible with a ready-for-review PR. An auto-merge opt-out or an unavailable auto-merge feature has no bearing on draft status.
 
 ## Create the PR
 
@@ -48,12 +48,20 @@ Ordinary pending CI, pending review, and nonblocking follow-ups are compatible w
    ```
 
 3. Push the current branch, using `git push -u origin HEAD` when it has no upstream.
-4. Create the PR non-interactively with the detected base branch and a temporary body file. Pass `--draft` to `gh pr create` only when the draft criteria above apply.
-5. Attempt `gh pr merge --auto --squash` unless the user opted out. Never use `--admin` and never run a non-auto merge. If squash auto-merge is unsupported, try another repository-supported strategy only with `--auto`. If auto-merge cannot be enabled for any reason, continue; it never blocks finalization. Report the exact reason from the command output or tool denial, distinguishing "not permitted or not authorized in this session" (for example an approval check rejecting the merge) from "unsupported by the repository" (auto-merge disabled, or no required checks or branch protection). Never describe a permission denial as "unavailable", and never retry it through another route.
+4. Create the PR non-interactively with the detected base branch and a temporary body file. Pass `--draft` to `gh pr create` only when the draft criteria above apply. Include the reason in the PR body for a draft.
+5. Follow the auto-merge steps below before starting finalization or returning the result.
+
+## Auto-merge
+
+Always enable auto-merge for a ready-for-review PR when supported. A plain request to open a PR uses this default, including with `--skip-finalization`. Skip auto-merge for drafts and when the user explicitly opts out. When you mark a draft ready for review, apply this section then.
+
+1. Check repository support and the target branch's merge queue using `gh api graphql` with `Repository.autoMergeAllowed` and `PullRequest.isMergeQueueEnabled`. A required merge queue supports the merge-when-ready workflow even when the repository's auto-merge setting is disabled. If neither is enabled, report that the repository has disabled auto-merge for this PR and leave the PR open.
+2. Run `gh pr merge --auto --squash <PR>` immediately for a supported PR, even while CI or reviews are pending. If squash is unsupported, use a repository-supported strategy with `--auto`. For a required merge queue, GitHub uses the queue's configured strategy. If all requirements already pass, `gh` can merge the PR immediately or add it to the queue. Always keep `--auto` and never use `--admin` or bypass protections.
+3. Verify the actual state via `gh pr view <PR> --json state,autoMergeRequest` and, for queue-backed PRs, `PullRequest.isInMergeQueue` via `gh api graphql`. Report whether auto-merge is enabled, the PR is queued, the PR has merged, or why auto-merge was skipped or blocked. Keep permission denials distinct from unsupported repository settings. If permission is denied, do not retry through another route. Continue finalization when requested or enabled by default.
 
 ## Finalization
 
-By default, hand the new PR to a sub-agent that runs the `pr-finalize` skill in a watch loop until a stop condition is met. Skip finalization only when the user passes `--skip-finalization` (or says so in words, such as "don't finalize"). Whether auto-merge was opted out, denied, or unsupported has no effect: finalization (addressing feedback, fixing failing checks, reporting readiness) never requires merging. When auto-merge is not enabled, the watch loop ends at the merge-ready stop condition and leaves the merge to the user. Finalization alone is the default for a plain "create a PR" request.
+By default, hand the new PR to a sub-agent that runs the `pr-finalize` skill in a watch loop until a stop condition is met. Skip finalization when the user passes `--skip-finalization` (or says so in words, such as "don't finalize"). Finalization can still address feedback, fix failing checks, and report readiness when auto-merge is off. A plain "create a PR" request uses both defaults.
 
 ### Handoff
 
@@ -65,7 +73,7 @@ By default, hand the new PR to a sub-agent that runs the `pr-finalize` skill in 
 
 Repeat until a stop condition is met:
 
-1. Read the PR state, review decision, mergeability, checks, review and comment counts, and head SHA with `gh`.
+1. Read the PR state, review decision, mergeability, checks, review and comment counts, head SHA, and auto-merge or queue status with `gh`.
 2. Evaluate the stop conditions and exit if one applies.
 3. If there is new feedback or a failing check, run `pr-finalize` and count it as activity.
 4. Wait for the current poll interval, then repeat.
@@ -78,7 +86,7 @@ Activity is any new commit, review, review comment or issue comment, any check s
 | --- | --- |
 | PR merged | Merged, with what was addressed |
 | PR closed without merge | Closed |
-| PR fully mergeable: approved (review decision satisfied), no unresolved feedback, every check completed successfully, and no merge conflicts or other blocking state | Merge-ready, noting whether auto-merge is pending, or why it is not enabled and that the user must merge |
+| PR fully mergeable: review requirements satisfied, no unresolved feedback, every check completed successfully, and no merge conflicts or other blocking state | Merge-ready, noting whether auto-merge is enabled, the PR is queued, or why it was left open for manual merge |
 | `pr-finalize` reports a blocked conclusion | Blocked, with the reason and what is needed |
 | 15 minutes with no activity while no checks are pending | Idle timeout, with the last known state |
 

@@ -33,5 +33,5 @@ Pass these implementation requirements to the workflow.
 
 1. Continue once `implement` reports that code and acceptance review passed. Report implementation blockers before any push.
 2. Create follow-up issues through `issue-creator` only for confirmed work that cannot safely fit this PR.
-3. Use `pr-create` to push the branch and open the PR. Include `Closes #<number>` and any follow-up issue URLs in its body. Opt out of auto-merge and pass `--skip-finalization` unless the user explicitly requests the corresponding follow-up.
-4. Report the PR URL, commits, tests, review outcome, and remaining external blockers such as failing CI.
+3. Use `pr-create` to push the branch and open the PR. Include `Closes #<number>` and any follow-up issue URLs in its body. Follow its ready-for-review and auto-merge rules, honoring any explicit user opt-out. Pass `--skip-finalization` unless the user requests finalization.
+4. Report the PR URL, draft or ready-for-review status, auto-merge status, commits, tests, review outcome, and remaining external blockers such as failing CI.

@@ -49,6 +49,12 @@ These rules are ABSOLUTE:
 - ALWAYS add a descriptive commit message and description.
 - ALWAYS use imperative present tense in commit messages.
 
+## Pull Requests
+
+- Open production-ready work as **ready for review**, including while normal CI or required reviews are pending. Create a draft only for work that should be held in its current state, such as an unfinished implementation, a prototype, a known blocker, or an explicit request for a draft. State why the draft is needed.
+- Always enable auto-merge for a ready-for-review PR when the repository supports it, unless the user explicitly asks to keep the PR from merging automatically. Enable it when you open the PR or mark a draft ready for review. Use the repository's required merge queue where applicable.
+- Verify that auto-merge is enabled, the PR is in the merge queue, or the PR has already merged through that workflow. If auto-merge cannot be enabled, report the specific reason and respect repository protections.
+
 ## Sharing Service URLs
 
 - Choose the hostname based on where the service runs and how the user will reach it. Use `localhost` when the user opens the link on the same machine, such as a service running on their local Mac.
