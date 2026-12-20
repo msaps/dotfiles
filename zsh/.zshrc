@@ -27,6 +27,7 @@ eval "$(fzf --zsh)"
 
 # Aliases
 alias zshconfig="code ~/.zshrc"
+alias update-dotfiles='git -C "$HOME/.dotfiles" pull --ff-only --no-rebase --no-autostash'
 alias lg="lazygit"
 alias code="code ./"
 alias l="ls"

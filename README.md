@@ -62,10 +62,13 @@ custom agent definitions in `codex/agents/`, and shared workflows in
 
 ## Updating
 
-Pull the latest changes and rerun the targets you use:
+Run `update-dotfiles` from any directory in Zsh. It fast-forwards the current branch in `~/.dotfiles` to its upstream without rebasing or autostashing.
+
+If your clone predates the alias, pull once and start a new shell to load it.
 
 ```bash
-cd ~/.dotfiles
-git pull --rebase
-make terminal agents
+git -C ~/.dotfiles pull --ff-only --no-rebase --no-autostash
+exec zsh
 ```
+
+Existing symlinks pick up updated files. Rerun the relevant Make targets when an update adds packages or changes symlinks, for example `make -C ~/.dotfiles terminal agents`.
