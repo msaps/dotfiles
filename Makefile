@@ -12,7 +12,7 @@ terminal: ## CLI tools, Oh My Zsh, and shell/git/tmux/gh config
 agents: ## AI agent prerequisites and config (Claude Code, Codex)
 	@bash "$(SCRIPTS)/agents.sh"
 
-apps: ## Homebrew apps, fonts, and macOS defaults
+apps: ## Homebrew apps, SDKMAN, fonts, and macOS defaults
 	@bash "$(SCRIPTS)/apps.sh"
 
 all: terminal agents apps ## Everything

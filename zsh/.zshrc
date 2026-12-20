@@ -48,5 +48,7 @@ source $ZSH/oh-my-zsh.sh
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # SDKMan
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+export SDKMAN_DIR="${SDKMAN_DIR:-$HOME/.sdkman}"
+if [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" && -r "$SDKMAN_DIR/bin/sdkman-init.sh" ]]; then
+    source "$SDKMAN_DIR/bin/sdkman-init.sh" || echo "SDKMAN initialization failed." >&2
+fi

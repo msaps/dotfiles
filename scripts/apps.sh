@@ -19,6 +19,20 @@ if [ -w "$(brew --prefix)/Cellar" ] && ! brew bundle check --file="$DOTFILES_DIR
 fi
 brew_bundle Brewfile.apps
 
+export SDKMAN_DIR="${SDKMAN_DIR:-$HOME/.sdkman}"
+if [ ! -s "$SDKMAN_DIR/bin/sdkman-init.sh" ] || [ ! -r "$SDKMAN_DIR/bin/sdkman-init.sh" ]; then
+    log "Installing SDKMAN..."
+    if sdkman_installer=$(curl -fsSL 'https://get.sdkman.io?rcupdate=false'); then
+        if ! bash -c "$sdkman_installer"; then
+            echo "SDKMAN installation failed; continuing without it." >&2
+        elif [ ! -s "$SDKMAN_DIR/bin/sdkman-init.sh" ] || [ ! -r "$SDKMAN_DIR/bin/sdkman-init.sh" ]; then
+            echo "SDKMAN initialization file unavailable; continuing without it." >&2
+        fi
+    else
+        echo "SDKMAN download failed; continuing without it." >&2
+    fi
+fi
+
 log "Installing iTerm2 fonts..."
 mkdir -p "$HOME/Library/Fonts"
 cp "$DOTFILES_DIR/iterm/"*.ttf "$HOME/Library/Fonts/" 2>/dev/null || true

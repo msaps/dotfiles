@@ -21,7 +21,7 @@ make help
 | --- | --- |
 | `make terminal` | CLI tools, Oh My Zsh, and shell/git/tmux/gh config |
 | `make agents` | AI agent prerequisites and config (Claude Code, Codex) |
-| `make apps` | Homebrew apps, fonts, and macOS defaults |
+| `make apps` | Homebrew apps, SDKMAN, fonts, and macOS defaults |
 | `make all` | Everything above |
 
 Targets combine (`make terminal agents`) and are idempotent: anything already installed is skipped and the symlinks are simply refreshed. On a machine where Homebrew is read-only, package installs are skipped and linking still happens.
