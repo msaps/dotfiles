@@ -7,7 +7,7 @@ description: Address outstanding GitHub pull-request feedback, commit and push r
 
 Process all outstanding feedback on a PR without approving or merging it.
 
-Use the `gh` CLI for every GitHub interaction (reading, commenting, reviewing, merging), including `gh api` for endpoints without a dedicated subcommand. Never use a GitHub connector, app integration, or MCP/plugin tool, even if one is available.
+Use the `gh` CLI by default, including `gh api` for endpoints without a dedicated subcommand. Follow the shared GitHub Access rules when direct access is blocked or the user explicitly approves integration use.
 
 ## Load context safely
 

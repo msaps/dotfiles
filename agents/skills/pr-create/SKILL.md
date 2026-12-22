@@ -7,7 +7,7 @@ description: Create a GitHub pull request with a complete branch-level summary. 
 
 Create a pull request for the current branch. Inspect the complete branch, preserve the user's work, and return the PR URL.
 
-Use the `gh` CLI for every GitHub interaction (reading, commenting, reviewing, merging), including `gh api` for endpoints without a dedicated subcommand. Never use a GitHub connector, app integration, or MCP/plugin tool, even if one is available.
+Use the `gh` CLI by default, including `gh api` for endpoints without a dedicated subcommand. Follow the shared GitHub Access rules when direct access is blocked or the user explicitly approves integration use.
 
 ## Preflight
 
@@ -57,7 +57,7 @@ Always enable auto-merge for a ready-for-review PR when supported. A plain reque
 
 1. Check repository support and the target branch's merge queue using `gh api graphql` with `Repository.autoMergeAllowed` and `PullRequest.isMergeQueueEnabled`. A required merge queue supports the merge-when-ready workflow even when the repository's auto-merge setting is disabled. If neither is enabled, report that the repository has disabled auto-merge for this PR and leave the PR open.
 2. Run `gh pr merge --auto --squash <PR>` immediately for a supported PR, even while CI or reviews are pending. If squash is unsupported, use a repository-supported strategy with `--auto`. For a required merge queue, GitHub uses the queue's configured strategy. If all requirements already pass, `gh` can merge the PR immediately or add it to the queue. Always keep `--auto` and never use `--admin` or bypass protections.
-3. Verify the actual state via `gh pr view <PR> --json state,autoMergeRequest` and, for queue-backed PRs, `PullRequest.isInMergeQueue` via `gh api graphql`. Report whether auto-merge is enabled, the PR is queued, the PR has merged, or why auto-merge was skipped or blocked. Keep permission denials distinct from unsupported repository settings. If permission is denied, do not retry through another route. Continue finalization when requested or enabled by default.
+3. Verify the actual state via `gh pr view <PR> --json state,autoMergeRequest` and, for queue-backed PRs, `PullRequest.isInMergeQueue` via `gh api graphql`. Report whether auto-merge is enabled, the PR is queued, the PR has merged, or why auto-merge was skipped or blocked. Keep permission denials distinct from unsupported repository settings. If permission is denied, follow the shared GitHub Access rules. Continue finalization when requested or enabled by default.
 
 ## Finalization
 

@@ -7,7 +7,7 @@ description: Independently review a GitHub pull request in an isolated worktree 
 
 Review a PR independently, deduplicate against existing feedback, and post only new, defensible findings. Invoking this skill explicitly authorizes a `COMMENT` review, never approval or a request for changes.
 
-Use the `gh` CLI for every GitHub interaction (reading, commenting, reviewing, merging), including `gh api` for endpoints without a dedicated subcommand. Never use a GitHub connector, app integration, or MCP/plugin tool, even if one is available.
+Use the `gh` CLI by default, including `gh api` for endpoints without a dedicated subcommand. Follow the shared GitHub Access rules when direct access is blocked or the user explicitly approves integration use.
 
 ## Resolve and isolate
 

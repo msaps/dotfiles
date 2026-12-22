@@ -49,6 +49,12 @@ These rules are ABSOLUTE:
 - ALWAYS add a descriptive commit message and description.
 - ALWAYS use imperative present tense in commit messages.
 
+## GitHub Access
+
+- Use the agent machine's authenticated `gh` account for GitHub repository operations and the checkout's configured Git credentials for Git transport.
+- If direct access fails or lacks permission for the requested operation, report the repository, the authenticated account if known, and the blocked operation. Pause the blocked operation while the user fixes access or decides whether to approve use of the GitHub integration.
+- Use a GitHub integration, connector, or MCP tool only with explicit user approval for the repository and operation. When asking for approval, identify the account the integration would act as if known.
+
 ## Pull Requests
 
 - Open production-ready work as **ready for review**, including while normal CI or required reviews are pending. Create a draft only for work that should be held in its current state, such as an unfinished implementation, a prototype, a known blocker, or an explicit request for a draft. State why the draft is needed.
