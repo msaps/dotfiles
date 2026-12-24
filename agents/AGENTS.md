@@ -63,9 +63,10 @@ These rules are ABSOLUTE:
 
 ## Sharing Service URLs
 
-- Choose the hostname based on where the service runs and how the user will reach it. Use `localhost` when the user opens the link on the same machine, such as a service running on their local Mac.
-- For a service on a remote or headless machine, use a hostname or address the user can reach, such as the machine's Tailscale name or IP. Use the session context or host information to identify the right address. For example, share `http://valiant:3000` for a service on Valiant and `http://localhost:3000` for the same service on the user's Mac.
-- Preserve the service's scheme, port, and path. Local health checks and commands run on the service host can still use `localhost`.
+- Before sharing a service URL, identify the machine running the service and how the user will open it. If the server host is unclear, run `hostname -s` where the service runs. Treat workspace paths, the CLI's `Local` URL, and server-side health checks as evidence about the server environment only.
+- For a service on Valiant, use `valiant` as the hostname, for example `http://valiant:3000`. For other remote hosts, use an address the user can reach, such as the host's Tailscale name or IP. When replacing the hostname, preserve the scheme, port, and path.
+- Use `localhost` in a user-facing link only when you know the browser runs on the service host or an active port forward exposes the service on the browser's machine. Server-side health checks can use `localhost`.
+- Before sharing a remote URL, check that the service listens on the intended interface or that a proxy or tunnel routes to it. Verify from the user's side when possible. If you cannot establish a reachable URL, state what access step is needed.
 
 # Planning
 When using PLAN MODE always follow these rules:
