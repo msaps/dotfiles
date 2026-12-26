@@ -57,4 +57,3 @@ for agent_file in "$DOTFILES_DIR/codex/agents"/*.toml; do
 done
 
 log "AI agent setup complete."
-echo "    Launch Claude Code and Codex to complete first-run authentication."
