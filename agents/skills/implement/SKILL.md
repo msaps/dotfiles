@@ -11,17 +11,17 @@ Take the supplied request, specification, or plan through a verified implementat
 
 - Take the input from the conversation or the referenced artifact. A calling workflow may supply the workspace, review baseline, plan path, test or commit requirements, and model overrides. Honor repository instructions and reuse a workspace already prepared by the caller. Before editing, record the starting state so the review can isolate this request's changes.
 - Use two independent, resumable subagents with fresh context and bounded assignments. Keep their IDs for clarifications, review, and fixes. If the client cannot support this, report the blocker before implementation.
-- Default to Sol (`gpt-6.2-sol`) for planning and review and Terra (`gpt-6.1-terra`) for implementation. Accept overrides for either role in the request, such as `planner model: <model>, implementation model: <model>`. The planner override also applies to review.
-- Use each client's supported model selection. If a default model is unavailable, use the client's native subagent default for that role and disclose the substitution. If an explicit override is unavailable, ask before proceeding with a substitute.
+- Select the client's equivalent capability tiers for each role. Use strong reasoning (Sol level) for planning and review and efficient coding (Terra level) for implementation. Accept overrides for either role in the request, such as `planner model: <model>, implementation model: <model>`. The planner override also applies to review.
+- If the client cannot select an equivalent tier, use its native subagent default for that role and disclose the substitution. If an explicit override is unavailable, ask before proceeding with a substitute.
 - If a delegated agent exceeds its assignment, stop and report the incident.
 
-## 1. Plan with Sol
+## 1. Plan with a read-only agent
 
 1. Spawn the planner with the input, relevant repository instructions, workspace, and caller constraints. Assign a read-only task. Have it independently inspect the current code, tests, and conventions, including when the input is already a plan.
 2. Ask it to return the intended outcome, scope, relevant files and dependencies, implementation steps, edge cases, and testable acceptance criteria with verification steps. Have it identify decisions still needed from the user after investigating the available context.
 3. If an unresolved choice could materially affect the outcome, ask the user a focused question and resume the same planner with the answer. Repeat until the planner confirms the requirements and verification are actionable. Record reasonable, reversible assumptions in the plan. Save the finished plan if the caller or repository requires a plan file.
 
-## 2. Implement with Terra
+## 2. Implement with a separate agent
 
 1. Spawn a separate agent with the original input, clarified requirements, final plan, workspace, and applicable test and commit requirements. Give it ownership of the affected files and tell it about unrelated changes or concurrent work to preserve.
 2. Have it implement the plan, run the relevant checks, and return the changed files, results, and any deviations or blockers. Permit local commits only as required by the user, repository, or caller. Keep the work local.
